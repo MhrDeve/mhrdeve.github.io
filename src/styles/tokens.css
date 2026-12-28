@@ -1,0 +1,75 @@
+:root {
+  /* Daylight studio cutting-mat surface */
+  --mat-bg: #e7e5de;
+  --mat-dot: rgba(22, 24, 22, 0.14);
+  --mat-rule: rgba(22, 24, 22, 0.12);
+  --mat-rule-strong: rgba(22, 24, 22, 0.24);
+
+  /* Matte physical card stock */
+  --paper: #faf9f5;
+  --paper-alt: #f0eee7;
+  --slip: #f5f2e8;
+  --ink: #161816;
+  --ink-secondary: #414640;
+  --ink-muted: #555a53;
+
+  /* Brand & functional print accents (never neon, never gradients) */
+  --teal: #0f4c5c;
+  --teal-soft: #e0ecef;
+  --cobalt: #1a4896;
+  --cobalt-soft: #e6ecf5;
+  --forest: #174636;
+  --forest-soft: #e5eee9;
+  --ochre: #e2ad1d;
+  --ochre-soft: #f7f0d6;
+  --vermilion: #c73822;
+  --vermilion-soft: #f6e7e4;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: clamp(1.5rem, 2.6vw, 2rem);
+  --text-brand: clamp(2.75rem, 5.2vw, 4.25rem);
+
+  /* Spacing scale (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Nested radii */
+  --radius-sm: 4px;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-dock: 14px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 140ms;
+  --dur-mid: 240ms;
+  --dur-flip: 420ms;
+
+  /* Multi-layer physical contact shadows */
+  --shadow-card:
+    0 1px 2px rgba(18, 22, 20, 0.06),
+    0 8px 20px rgba(18, 22, 20, 0.09);
+  --shadow-lifted:
+    0 4px 8px rgba(18, 22, 20, 0.1),
+    0 22px 44px rgba(18, 22, 20, 0.18);
+  --shadow-dock:
+    0 2px 6px rgba(18, 22, 20, 0.08),
+    0 12px 30px rgba(18, 22, 20, 0.14);
+}

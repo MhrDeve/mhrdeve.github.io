@@ -1,0 +1,66 @@
+.slip {
+  inline-size: 100%;
+  min-block-size: 86px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: var(--slip);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 21px,
+    rgba(22, 24, 22, 0.06) 22px
+  );
+  border: 1px solid var(--mat-rule-strong);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  transition:
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .draggable:hover:not([data-dragging='true']) {
+    border-color: rgba(15, 76, 92, 0.34);
+    box-shadow:
+      0 2px 4px rgba(18, 22, 20, 0.07),
+      0 12px 24px rgba(18, 22, 20, 0.11);
+  }
+}
+
+.draggable {
+  inline-size: 210px;
+  min-block-size: 104px;
+  padding: var(--space-4);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.draggable[data-dragging='true'] {
+  cursor: grabbing;
+  box-shadow: var(--shadow-lifted);
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}

@@ -1,0 +1,104 @@
+# Pages CMS config — connect this GitHub repo at https://pagescms.org
+# to edit MhrDeve content and upload screenshots visually with zero coding.
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: MhrDeve Content
+    type: file
+    path: public/content.json
+    format: json
+    fields:
+      - name: brand
+        label: Name / Brand
+        type: string
+        required: true
+      - name: tagline
+        label: Short Intro Line
+        type: string
+      - name: email
+        label: Contact Email
+        type: string
+      - name: emailIsPlaceholder
+        label: Mark email as placeholder
+        type: boolean
+      - name: showEditButton
+        label: Show Edit button in dock
+        type: boolean
+      - name: socials
+        label: Links / Socials
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+          - name: label
+            label: Label
+            type: string
+          - name: handle
+            label: Handle
+            type: string
+          - name: url
+            label: URL
+            type: string
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+          - name: title
+            label: Project Title
+            type: string
+          - name: year
+            label: Year
+            type: string
+          - name: summary
+            label: Front Summary
+            type: text
+          - name: notes
+            label: Back-of-Card Notes
+            type: text
+          - name: tags
+            label: Tags
+            type: string
+            list: true
+          - name: liveUrl
+            label: Live URL
+            type: string
+          - name: liveLabel
+            label: Live Button Label
+            type: string
+          - name: sourceUrl
+            label: Source URL
+            type: string
+          - name: sourceLabel
+            label: Source Button Label
+            type: string
+          - name: accent
+            label: Card Color
+            type: select
+            options:
+              values: [cobalt, forest, ochre, vermilion]
+          - name: image
+            label: Screenshot
+            type: image
+      - name: upcoming
+        label: Upcoming Slots
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+          - name: label
+            label: Slot Label
+            type: string
+          - name: status
+            label: Status
+            type: string

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.playwright-mcp/
+.impeccable/review/
+.impeccable/config.local.json
+*.tsbuildinfo
+*.local

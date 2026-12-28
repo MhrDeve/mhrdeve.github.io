@@ -1,0 +1,324 @@
+.wrapper {
+  inline-size: 100%;
+  perspective: 1100px;
+}
+
+@media (min-width: 820px) {
+  .wrapper {
+    inline-size: 404px;
+  }
+}
+
+.draggable {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.draggable[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.inner {
+  position: relative;
+  display: grid;
+}
+
+.animating {
+  transform-style: preserve-3d;
+  transition: transform var(--dur-flip) var(--ease-spring);
+}
+
+.flipped {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animating {
+    transition: none;
+  }
+}
+
+.face {
+  grid-area: 1 / 1;
+  background-color: var(--paper);
+  border: 1px solid var(--mat-rule-strong);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  transition:
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .draggable:hover:not([data-dragging='true']) .face {
+    border-color: rgba(15, 76, 92, 0.34);
+    box-shadow:
+      0 2px 4px rgba(18, 22, 20, 0.07),
+      0 14px 28px rgba(18, 22, 20, 0.12);
+  }
+}
+
+@media (min-width: 820px) {
+  .face {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+}
+
+.animating .face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Keep the hidden face out of GPU compositing at rest so images resample at full sharpness. */
+.hiddenFace {
+  display: none;
+}
+
+.draggable[data-dragging='true'] .face {
+  box-shadow: var(--shadow-lifted);
+}
+
+.back {
+  background-color: var(--paper-alt);
+  align-content: space-between;
+}
+
+.animating .back {
+  transform: rotateY(180deg);
+}
+
+/* Accent themes (flat matte inks only — zero glow or gradients) */
+.accentCobalt {
+  --card-accent: var(--cobalt);
+  --card-tint: var(--cobalt-soft);
+}
+
+.accentForest {
+  --card-accent: var(--forest);
+  --card-tint: var(--forest-soft);
+}
+
+.accentOchre {
+  --card-accent: #8a6404;
+  --card-tint: var(--ochre-soft);
+}
+
+.accentVermilion {
+  --card-accent: var(--vermilion);
+  --card-tint: var(--vermilion-soft);
+}
+
+.metaBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.indexPill {
+  color: var(--card-accent);
+  font-weight: 500;
+}
+
+.media {
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  aspect-ratio: 1200 / 630;
+  border: 1px solid var(--mat-rule);
+  background-color: var(--card-tint);
+}
+
+.photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Authored graphic specimen poster when user hasn't uploaded a screenshot yet */
+.posterFallback {
+  inline-size: 100%;
+  block-size: 100%;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--card-tint);
+  background-image:
+    linear-gradient(to right, rgba(22, 24, 22, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 24, 22, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.posterNumber {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--card-accent);
+}
+
+.posterHint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.summary {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--mat-rule);
+}
+
+@media (pointer: coarse) {
+  .primaryLink,
+  .flipBtn,
+  .ghostLink {
+    min-block-size: 40px;
+  }
+}
+
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: 36px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  background-color: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.primaryLink:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primaryLink:hover {
+    background-color: var(--card-accent);
+  }
+}
+
+.flipBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: 36px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--mat-rule-strong);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.flipBtn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flipBtn:hover {
+    background-color: var(--card-tint);
+    border-color: var(--card-accent);
+  }
+}
+
+.backBody {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.notes {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag {
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--paper);
+  border: 1px solid var(--mat-rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.linkPair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ghostLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: 36px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--mat-rule-strong);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ghostLink:hover {
+    border-color: var(--card-accent);
+    color: var(--card-accent);
+  }
+}

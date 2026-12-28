@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "MhrDeve",
+  "direction": "Buckram Monograph & Contact Sheet",
+  "palette": {
+    "clothBg": "#1b3f33",
+    "clothDeep": "#142f26",
+    "clothInk": "#f2efe6",
+    "brass": "#c99a3b",
+    "plasterBg": "#eceee9",
+    "plasterSurface": "#f4f5f2",
+    "ink": "#141514",
+    "grease": "#b82e22",
+    "greaseRing": "#c9382b"
+  },
+  "fonts": {
+    "display": "Bricolage Grotesque",
+    "body": "Hanken Grotesk",
+    "mono": "Red Hat Mono"
+  },
+  "notes": "Pinned Concept C; self-hosted variable woff2 fonts in public/fonts/; generated placeholder studio plates with provenance sidecars in public/plates/."
+}

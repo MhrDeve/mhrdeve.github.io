@@ -1,0 +1,49 @@
+{
+  "brand": "MhrDeve",
+  "tagline": "Vibe coder turning curious ideas into playable things.",
+  "email": "hello@mhrdeve.example",
+  "emailIsPlaceholder": true,
+  "showEditButton": false,
+  "socials": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "handle": "@MhrDeve",
+      "url": "https://github.com/MhrDeve"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "handle": "@your-handle",
+      "url": "https://x.com/"
+    }
+  ],
+  "projects": [
+    {
+      "id": "randlo",
+      "title": "Randlo",
+      "year": "2026",
+      "summary": "Free anonymous 1-on-1 video and text chat in your browser. Zero accounts, zero tracking cookies, and zero server chat logs.",
+      "notes": "Connects directly over encrypted WebRTC peer-to-peer with Cloudflare Realtime TURN fallback and lightweight Worker signaling. Adds interest matching, P2P file drops, incoming photo blur, local-only chat history with .txt export, and installable PWA support.",
+      "tags": ["WebRTC P2P", "Cloudflare Workers", "PWA", "Zero accounts"],
+      "liveUrl": "https://randlo.pages.dev/",
+      "liveLabel": "Open Randlo",
+      "sourceUrl": "https://randlo.pages.dev/about",
+      "sourceLabel": "How it works",
+      "accent": "cobalt",
+      "image": "/uploads/randlo-og.jpg"
+    }
+  ],
+  "upcoming": [
+    {
+      "id": "next-02",
+      "label": "Next build",
+      "status": "In progress"
+    },
+    {
+      "id": "next-03",
+      "label": "Open slot",
+      "status": "Coming later"
+    }
+  ]
+}

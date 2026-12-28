@@ -1,0 +1,158 @@
+.desk {
+  position: relative;
+  min-block-size: 100svh;
+  background-color: var(--mat-bg);
+  background-image: radial-gradient(rgba(22, 24, 22, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (min-width: 820px) {
+  .desk {
+    background-image: radial-gradient(var(--mat-dot) 1px, transparent 1px);
+  }
+}
+
+.deskActive {
+  block-size: 100svh;
+  overflow: hidden;
+}
+
+.deskLayer {
+  position: relative;
+  z-index: 2;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.floating {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.floating:has([data-dragging='true']) {
+  will-change: transform;
+}
+
+/* Desktop subtle top bar */
+.topBar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  pointer-events: none;
+}
+
+/* Subtle drafting-mat bottom corner registration ticks on desktop */
+.deskActive::before,
+.deskActive::after {
+  content: '';
+  position: fixed;
+  inset-block-end: 18px;
+  inline-size: 12px;
+  block-size: 12px;
+  pointer-events: none;
+  z-index: 1;
+  border-block-end: 1px solid rgba(15, 76, 92, 0.28);
+}
+
+.deskActive::before {
+  inset-inline-start: 20px;
+  border-inline-start: 1px solid rgba(15, 76, 92, 0.28);
+}
+
+.deskActive::after {
+  inset-inline-end: 20px;
+  border-inline-end: 1px solid rgba(15, 76, 92, 0.28);
+}
+
+.cornerMark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  opacity: 0.9;
+}
+
+.cornerLogo {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 4px;
+  flex: none;
+}
+
+.topRight {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.resetBtn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 30px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--mat-rule-strong);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(18, 22, 20, 0.06);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.resetBtn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .resetBtn:hover {
+    background-color: var(--paper-alt);
+  }
+}
+
+/* Mobile: tight, cohesive single-column monograph layout that feels designed for phones */
+.mobileShell {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 14px;
+}
+
+.mobileProjects {
+  display: grid;
+  gap: 14px;
+}
+
+.mobileUpcoming {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.loading {
+  min-block-size: 100svh;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
